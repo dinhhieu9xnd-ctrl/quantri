@@ -129,3 +129,9 @@ begin
   update orders set ip = null where ip is not null and ts < now() - interval '30 days';
   return json_build_object('deleted_events', a, 'ip_cleared', b, 'presence_deleted', c);
 end $$;
+
+-- Cấp quyền cho khóa bí mật (service_role) đọc/ghi các bảng và gọi hàm trên
+grant usage on schema public to service_role;
+grant select, insert, update, delete on table events, presence, orders, blocked_ips to service_role;
+grant usage, select on all sequences in schema public to service_role;
+grant execute on function site_tz(text), qt_stats(text, timestamptz, timestamptz), qt_suspicious(timestamptz), qt_cleanup() to service_role;
