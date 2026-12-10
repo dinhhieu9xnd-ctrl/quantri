@@ -18,7 +18,9 @@ const env = (k) => process.env[k] || '';
 export async function sb(path, { method = 'GET', body, prefer } = {}) {
   const url = env('SUPABASE_URL').replace(/\/$/, '') + '/rest/v1/' + path;
   const key = env('SUPABASE_SERVICE_KEY');
-  const headers = { apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' };
+  const headers = { apikey: key, 'Content-Type': 'application/json' };
+  // Khóa kiểu cũ (service_role, dạng JWT) cần thêm Authorization; khóa mới sb_secret_ chỉ gửi ở apikey
+  if (key.startsWith('eyJ')) headers.Authorization = 'Bearer ' + key;
   if (prefer) headers.Prefer = prefer;
   const r = await fetch(url, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
   const txt = await r.text();
