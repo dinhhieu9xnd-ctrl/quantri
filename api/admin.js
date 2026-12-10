@@ -100,7 +100,7 @@ export default async function handler(req, res) {
     }
     if (a === 'orders') {
       const r = rangeOf(q.get('range') || '30d', 'borgo');
-      const rows = await sb('orders?select=id,ts,customer,phone,address,total,items,text,ip&ts=gte.' + encodeURIComponent(r.from.toISOString()) + '&order=ts.desc&limit=300');
+      const rows = await sb('orders?select=id,ts,customer,phone,address,total,items,text,ip,ack_at,ack_by&ts=gte.' + encodeURIComponent(r.from.toISOString()) + '&order=ts.desc&limit=300');
       return json(res, 200, { rows });
     }
     if (a === 'blocks') return json(res, 200, { rows: await sb('blocked_ips?select=ip,note,created_at&order=created_at.desc') });

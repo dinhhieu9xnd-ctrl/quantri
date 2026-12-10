@@ -135,3 +135,7 @@ grant usage on schema public to service_role;
 grant select, insert, update, delete on table events, presence, orders, blocked_ips to service_role;
 grant usage, select on all sequences in schema public to service_role;
 grant execute on function site_tz(text), qt_stats(text, timestamptz, timestamptz), qt_suspicious(timestamptz), qt_cleanup() to service_role;
+
+-- Đánh dấu đơn web Borgo đã được nhân viên check trên POS
+alter table orders add column if not exists ack_at timestamptz;
+alter table orders add column if not exists ack_by text;
