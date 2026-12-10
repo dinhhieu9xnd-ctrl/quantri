@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Quản trị chung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--soft:#efede6;--ink:#1c1b18;--mute:#6b6860;--line:#e4e1d8;--acc:#185fa5;--accs:#378add;--accl:#b5d4f4;--ok:#2f7d32;--okbg:#e7f3e8;--warn:#9a6200;--warnbg:#fbf0d9;--bad:#b42318;--badbg:#fdecea;--gao:#1d9e75;--may:#534ab7;--borgo:#d85a30}
+@media(prefers-color-scheme:dark){:root{--bg:#141413;--card:#1e1e1c;--soft:#2a2a27;--ink:#eeede9;--mute:#a19e95;--line:#33322e;--acc:#85b7eb;--accs:#378add;--accl:#0c447c;--ok:#8fd694;--okbg:#1f3321;--warn:#f0c05a;--warnbg:#3a2e12;--bad:#f39b93;--badbg:#3d1f1c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Be Vietnam Pro",system-ui,sans-serif}
+a{color:var(--acc)}
+button,select,input{font:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+button{cursor:pointer;font-weight:500}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.sm{padding:3px 8px;font-size:12px}
+.app{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:100vh}
+nav{border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:0;height:100vh}
+nav h1{font-size:16px;margin:0 0 16px 6px;font-weight:600}
+nav a{display:flex;gap:8px;align-items:center;padding:7px 10px;border-radius:8px;color:var(--mute);text-decoration:none;font-weight:500}
+nav a.on{background:var(--soft);color:var(--ink)}
+nav .sites{margin-top:18px;font-size:12px;color:var(--mute);padding-left:10px}
+nav .sites div{display:flex;align-items:center;gap:8px;padding:3px 0}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+nav .out{position:absolute;bottom:16px;left:12px}
+main{padding:20px 24px 60px;max-width:1200px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.top h2{margin:0;font-size:18px;font-weight:600}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:var(--card);padding:6px 10px;color:var(--mute)}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--soft);border-radius:10px;padding:12px 14px}
+.kpi small{color:var(--mute);font-size:12px;display:block}
+.kpi b{font-size:24px;font-weight:600;display:block;line-height:1.3}
+.kpi i{font-style:normal;font-size:12px;color:var(--mute)}
+.up{color:var(--ok)!important}.down{color:var(--bad)!important}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;min-width:0}
+.card h3{margin:0 0 10px;font-size:14px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card h3 small{font-weight:400;color:var(--mute);font-size:12px}
+.hbar{display:grid;grid-template-columns:minmax(80px,170px) minmax(0,1fr) 44px;gap:8px;align-items:center;margin:5px 0;font-size:13px}
+.hbar .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbar .bar{height:8px;border-radius:4px;background:var(--accs)}
+.hbar .n{text-align:right;color:var(--mute)}
+.cols{display:flex;align-items:flex-end;gap:2px;height:110px}
+.cols div{flex:1;background:var(--accl);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.cols div.hi{background:var(--accs)}
+.cols div:hover::after{content:attr(data-tip);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:11px;padding:2px 6px;border-radius:4px;white-space:nowrap;z-index:2}
+.axis{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-weight:500;color:var(--mute);font-size:12px;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.tbl{overflow-x:auto}
+.pill{display:inline-block;padding:1px 8px;border-radius:6px;font-size:12px;white-space:nowrap}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.wait{background:var(--warnbg);color:var(--warn)}.pill.no{background:var(--badbg);color:var(--bad)}
+.muted{color:var(--mute);font-size:12px}
+.empty{color:var(--mute);padding:10px 0}
+.err{background:var(--badbg);color:var(--bad);padding:8px 12px;border-radius:8px;margin-bottom:10px;font-size:13px}
+.login{max-width:340px;margin:16vh auto;padding:24px}
+.login input{width:100%;padding:10px;margin:10px 0}
+.login button{width:100%;padding:10px}
+.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2fb344;margin-right:6px;animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.35}}
+pre{white-space:pre-wrap;font:12px/1.5 "Be Vietnam Pro",sans-serif;margin:6px 0 0;background:var(--soft);padding:8px;border-radius:8px}
+@media(max-width:820px){.app{grid-template-columns:1fr}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px;padding:10px}nav h1,nav .sites{display:none}nav .out{position:static}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}main{padding:14px}}
+</style>
+</head>
+<body>
+<div id="root"><div class="login card">Đang tải…</div></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=n=>Number(n||0).toLocaleString('vi-VN');
+const SITES={gao:{name:'Gạo',c:'var(--gao)'},may:{name:'Mây',c:'var(--may)'},borgo:{name:'Borgo',c:'var(--borgo)'}};
+const ACT={booking_open:'Mở form đặt bàn',booking_submit:'Gửi đặt bàn',order_submit:'Đặt đồ (Borgo)',call_click:'Bấm gọi điện',map_click:'Bấm chỉ đường',chat_click:'Bấm nhắn tin'};
+const VIEWS=[['tong-quan','Tổng quan'],['truy-cap','Truy cập'],['dat-ban','Đặt bàn'],['don-borgo','Đơn Borgo'],['chan','Chặn']];
+const st={site:'',range:'today',bk:'upcoming',data:{}};
+
+async function api(a,params={},body){
+  const qs=new URLSearchParams({a,...params});
+  const r=await fetch('/api/admin?'+qs,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});
+  if(r.status===401){showLogin();throw new Error('login')}
+  const d=await r.json();if(!r.ok)throw new Error(d.error||('Lỗi '+r.status));return d}
+
+function showLogin(msg){
+  $('#root').innerHTML=`<form class="card login" id="lf"><h2 style="margin:0 0 4px;font-size:18px">Quản trị chung</h2><div class="muted">Gạo · Mây · Borgo</div>
+  <input type="password" id="pw" placeholder="Mật khẩu" autocomplete="current-password" autofocus>${msg?`<div class="err">${esc(msg)}</div>`:''}<button class="pri">Đăng nhập</button></form>`;
+  $('#lf').onsubmit=async e=>{e.preventDefault();const r=await fetch('/api/auth?a=login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('#pw').value})});
+    if(r.ok){shell();route()}else{const d=await r.json().catch(()=>({}));showLogin(d.error||'Không đăng nhập được.')}}}
+
+function shell(){
+  $('#root').innerHTML=`<div class="app"><nav><h1>Quản trị chung</h1>${VIEWS.map(([k,l])=>`<a href="#${k}" data-v="${k}">${l}</a>`).join('')}
+  <div class="sites"><div style="margin-bottom:4px">Web</div>${Object.values(SITES).map(s=>`<div><span class="dot" style="background:${s.c}"></span>${s.name}</div>`).join('')}<div><span class="dot" style="background:var(--line)"></span>Quán mới (chưa có web)</div></div>
+  <a href="#" class="out" id="logout">Đăng xuất</a></nav><main id="main"></main></div>`;
+  $('#logout').onclick=async e=>{e.preventDefault();await fetch('/api/auth?a=logout');showLogin()}}
+
+const siteSeg=(sites=['','gao','may','borgo'])=>`<div class="seg">${sites.map(s=>`<button data-site="${s}" class="${st.site===s?'on':''}">${s?SITES[s].name:'Tất cả'}</button>`).join('')}</div>`;
+const rangeSeg=()=>`<select id="range">${[['today','Hôm nay'],['yesterday','Hôm qua'],['7d','7 ngày'],['30d','30 ngày'],['90d','90 ngày'],['12m','12 tháng']].map(([k,l])=>`<option value="${k}" ${st.range===k?'selected':''}>${l}</option>`).join('')}</select>`;
+function delta(cur,prev){if(!prev)return cur?'<i class="up">mới có</i>':'<i>–</i>';const p=Math.round((cur-prev)/prev*100);return `<i class="${p>=0?'up':'down'}">${p>=0?'+':''}${p}% kỳ trước</i>`}
+function hbars(list,{label=x=>x.k,max}={}){if(!list||!list.length)return'<div class="empty">Chưa có dữ liệu.</div>';const m=max||Math.max(...list.map(x=>x.n));
+  return list.map(x=>`<div class="hbar"><span class="t" title="${esc(label(x))}">${esc(label(x))}</span><div class="bar" style="width:${Math.max(2,x.n/m*100)}%"></div><span class="n">${nf(x.n)}</span></div>`).join('')}
+function hours(list){const a=Array(24).fill(0);(list||[]).forEach(x=>a[x.h]=x.n);const m=Math.max(1,...a);const top=a.indexOf(Math.max(...a));
+  return `<div class="cols">${a.map((n,h)=>`<div class="${h===top&&n?'hi':''}" style="height:${n/m*100}%" data-tip="${h}h: ${n}"></div>`).join('')}</div><div class="axis"><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>23h</span></div>`}
+function daysChart(list){if(!list||list.length<2)return'';const m=Math.max(1,...list.map(x=>x.n));
+  return `<div class="card"><h3>Theo ngày <small>lượt xem · khách</small></h3><div class="cols">${list.map(x=>`<div style="height:${x.n/m*100}%" data-tip="${x.d.slice(8)}/${x.d.slice(5,7)}: ${x.n} lượt · ${x.u} khách"></div>`).join('')}</div><div class="axis"><span>${list[0].d.slice(8)}/${list[0].d.slice(5,7)}</span><span>${list.at(-1).d.slice(8)}/${list.at(-1).d.slice(5,7)}</span></div></div>`}
+const pill=s=>{const v=String(s||'').toLowerCase();return v==='confirmed'?'<span class="pill ok">Đã xác nhận</span>':v==='declined'?'<span class="pill no">Từ chối</span>':v==='pending'?'<span class="pill wait">Chờ xác nhận</span>':`<span class="pill">${esc(s||'–')}</span>`};
+const fmtDate=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(d||'');return m?`${m[3]}/${m[2]}`:esc(d)};
+function onlineCard(on){const by={};on.forEach(x=>by[x.site]=(by[x.site]||0)+1);
+  return `<div class="card"><h3><span><span class="live"></span>Đang online: ${on.length}</span><small>${Object.entries(by).map(([k,n])=>`${SITES[k]?.name||k} ${n}`).join(' · ')||'không có ai'}</small></h3>
+  ${on.length?`<div class="tbl"><table><tr><th>Web</th><th>Trang</th><th>Nguồn</th><th>Thiết bị</th><th>Nước</th></tr>${on.slice(0,15).map(x=>`<tr><td><span class="dot" style="background:${SITES[x.site]?.c}"></span> ${esc(SITES[x.site]?.name)}</td><td>${esc(x.path)}</td><td>${esc(x.source||'')}</td><td>${esc(x.device)}</td><td>${esc(x.country||'')}</td></tr>`).join('')}</table></div>`:''}</div>`}
+
+async function vOverview(){
+  const m=$('#main');m.innerHTML=`<div class="top"><h2>Tổng quan</h2><div class="filters">${siteSeg()}${rangeSeg()}</div></div><div class="card">Đang tải…</div>`;
+  const d=await api('overview',{site:st.site,range:st.range});const s=d.stats;
+  const acts=Object.fromEntries((s.actions||[]).map(x=>[x.k,x.n]));
+  const bk=d.bookings.rows;const now=new Date();
+  const upcoming=bk.filter(b=>String(b.status).toLowerCase()!=='declined');
+  const guests=upcoming.reduce((t,b)=>t+(parseInt(b.guests)||0),0);
+  m.innerHTML=`<div class="top"><h2>Tổng quan</h2><div class="filters">${siteSeg()}${rangeSeg()}</div></div>
+  <div class="kpis">
+   <div class="kpi"><small>Lượt truy cập</small><b>${nf(s.views)}</b>${delta(s.views,d.prev.views)}</div>
+   <div class="kpi"><small>Khách (không trùng)</small><b>${nf(s.visitors)}</b>${delta(s.visitors,d.prev.visitors)}</div>
+   <div class="kpi"><small>Đặt bàn hôm nay</small><b>${st.site==='borgo'?'–':upcoming.length}</b><i>${st.site==='borgo'?'':`${guests} khách · ${bk.filter(b=>String(b.status).toLowerCase()==='pending').length} chờ xác nhận`}</i></div>
+   <div class="kpi"><small>Đơn Borgo</small><b>${['gao','may'].includes(st.site)?'–':nf(d.orders.count)}</b><i>${['gao','may'].includes(st.site)?'':nf(d.orders.total)+'k tạm tính'}</i></div>
+  </div>
+  ${onlineCard(d.online)}
+  <div class="grid2">
+   <div class="card"><h3>Khách đến từ đâu</h3>${hbars(s.by_source)}</div>
+   <div class="card"><h3>Khung giờ truy cập <small>giờ địa phương của quán</small></h3>${hours(s.by_hour)}</div>
+  </div>
+  <div class="grid2">
+   <div class="card"><h3>Hành động của khách</h3>${hbars((s.actions||[]).map(x=>({k:ACT[x.k]||x.k,n:x.n})))}
+   ${s.views&&acts.booking_submit?`<div class="muted" style="margin-top:8px">Tỉ lệ đặt bàn: ${(acts.booking_submit/s.views*100).toFixed(1)}% lượt truy cập</div>`:''}</div>
+   ${st.site==='borgo'?`<div class="card"><h3>Theo web</h3>${hbars(s.by_site,{label:x=>SITES[x.k]?.name||x.k})}</div>`:
+   `<div class="card"><h3>Đặt bàn hôm nay <small>giờ Budapest</small></h3>${d.bookings.errors.map(e=>`<div class="err">Không đọc được Google Sheets: ${esc(e)}</div>`).join('')}
+    ${bk.length?`<div class="tbl"><table>${bk.map(b=>`<tr><td><b>${esc(b.time)}</b></td><td><span class="dot" style="background:${SITES[b.site].c}"></span> ${SITES[b.site].name}</td><td>${esc(b.name)}</td><td>${esc(b.guests)} ng</td><td>${pill(b.status)}</td></tr>`).join('')}</table></div>`:'<div class="empty">Hôm nay chưa có bàn đặt qua web.</div>'}</div>`}
+  </div>`}
+
+async function vTraffic(){
+  const m=$('#main');m.innerHTML=`<div class="top"><h2>Truy cập</h2><div class="filters">${siteSeg()}${rangeSeg()}</div></div><div class="card">Đang tải…</div>`;
+  const d=await api('stats',{site:st.site,range:st.range});const s=d.stats;
+  m.innerHTML=`<div class="top"><h2>Truy cập</h2><div class="filters">${siteSeg()}${rangeSeg()}</div></div>
+  <div class="kpis"><div class="kpi"><small>Lượt truy cập</small><b>${nf(s.views)}</b>${delta(s.views,d.prev.views)}</div><div class="kpi"><small>Khách</small><b>${nf(s.visitors)}</b>${delta(s.visitors,d.prev.visitors)}</div>
+  <div class="kpi"><small>Đang online</small><b>${d.online.length}</b><i>cập nhật mỗi 30 giây</i></div><div class="kpi"><small>Từ quảng cáo</small><b>${nf((s.by_source||[]).filter(x=>x.k.startsWith('Quảng cáo')).reduce((t,x)=>t+x.n,0))}</b><i>lượt</i></div></div>
+  ${daysChart(s.by_day)}
+  <div class="grid2"><div class="card"><h3>Nguồn khách</h3>${hbars(s.by_source)}</div><div class="card"><h3>Khung giờ</h3>${hours(s.by_hour)}</div></div>
+  <div class="grid2"><div class="card"><h3>Chiến dịch quảng cáo <small>theo utm_campaign</small></h3>${hbars(s.campaigns)}</div><div class="card"><h3>Thiết bị</h3>${hbars(s.devices)}</div></div>
+  <div class="grid2"><div class="card"><h3>Quốc gia</h3>${hbars(s.countries)}</div><div class="card"><h3>Thành phố</h3>${hbars(s.cities)}</div></div>
+  ${st.site?'':`<div class="card"><h3>Theo web</h3>${hbars(s.by_site,{label:x=>SITES[x.k]?.name||x.k})}</div>`}
+  <div class="card"><h3>Trang được xem</h3>${hbars(s.pages)}</div>`}
+
+async function vBookings(){
+  if(st.site==='borgo')st.site='';
+  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Budapest'}).format(new Date());
+  const add=(n)=>{const x=new Date(today+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+  const R={upcoming:[today,add(30),'Sắp tới (30 ngày)'],today:[today,add(1),'Hôm nay'],past:[add(-30),add(1),'30 ngày qua']};
+  const [from,to]=R[st.bk];
+  const head=`<div class="top"><h2>Đặt bàn</h2><div class="filters">${siteSeg(['','gao','may'])}<div class="seg">${Object.entries(R).map(([k,v])=>`<button data-bk="${k}" class="${st.bk===k?'on':''}">${v[2]}</button>`).join('')}</div></div></div>`;
+  const m=$('#main');m.innerHTML=head+'<div class="card">Đang đọc Google Sheets…</div>';
+  const d=await api('bookings',{site:st.site,from,to});
+  let rows=d.rows;if(st.bk==='past')rows=rows.slice().reverse();
+  const cnt=s=>rows.filter(b=>String(b.status).toLowerCase()===s).length;
+  m.innerHTML=head+d.errors.map(e=>`<div class="err">Không đọc được Google Sheets: ${esc(e)}</div>`).join('')+
+  `<div class="kpis"><div class="kpi"><small>Số bàn</small><b>${rows.length}</b></div><div class="kpi"><small>Số khách</small><b>${rows.filter(b=>String(b.status).toLowerCase()!=='declined').reduce((t,b)=>t+(parseInt(b.guests)||0),0)}</b><i>không tính bàn từ chối</i></div>
+  <div class="kpi"><small>Chờ xác nhận</small><b>${cnt('pending')}</b></div><div class="kpi"><small>Từ chối</small><b>${cnt('declined')}</b></div></div>
+  <div class="card"><div class="tbl">${rows.length?`<table><tr><th>Ngày</th><th>Giờ</th><th>Quán</th><th>Tên</th><th>Khách</th><th>Khu vực</th><th>Điện thoại</th><th>Ghi chú</th><th>Trạng thái</th></tr>
+  ${rows.map(b=>`<tr><td>${fmtDate(b.date)}</td><td><b>${esc(b.time)}</b></td><td><span class="dot" style="background:${SITES[b.site].c}"></span> ${SITES[b.site].name}</td><td>${esc(b.name)}<div class="muted">${esc(b.email)}</div></td><td>${esc(b.guests)}</td><td>${esc(b.area)}</td><td><a href="tel:${esc(b.phone)}">${esc(b.phone)}</a></td><td style="max-width:260px">${esc(b.note)}</td><td>${pill(b.status)}</td></tr>`).join('')}</table>`:'<div class="empty">Không có bàn nào trong khoảng này.</div>'}</div></div>
+  <div class="muted">Xác nhận / từ chối vẫn làm trên nhóm Telegram của quán như cũ. Trang này chỉ đọc từ Google Sheets.</div>`}
+
+async function vOrders(){
+  const m=$('#main');m.innerHTML=`<div class="top"><h2>Đơn Borgo</h2></div><div class="card">Đang tải…</div>`;
+  const d=await api('orders',{range:'30d'});const rows=d.rows;
+  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh'}).format(new Date());
+  const day=x=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh'}).format(new Date(x.ts));
+  const tday=rows.filter(x=>day(x)===today);const sum=a=>a.reduce((t,x)=>t+(Number(x.total)||0),0);
+  m.innerHTML=`<div class="top"><h2>Đơn Borgo</h2><span class="muted">30 ngày gần nhất · giờ Việt Nam</span></div>
+  <div class="kpis"><div class="kpi"><small>Đơn hôm nay</small><b>${tday.length}</b><i>${nf(sum(tday))}k</i></div><div class="kpi"><small>Đơn 30 ngày</small><b>${rows.length}</b><i>${nf(sum(rows))}k tạm tính</i></div>
+  <div class="kpi"><small>Trung bình / đơn</small><b>${rows.length?nf(Math.round(sum(rows)/rows.length)):0}k</b></div><div class="kpi"><small>Khách đặt lại</small><b>${(()=>{const c={};rows.forEach(x=>{if(x.phone)c[x.phone]=(c[x.phone]||0)+1});return Object.values(c).filter(n=>n>1).length})()}</b><i>số điện thoại đặt ≥ 2 lần</i></div></div>
+  <div class="card"><div class="tbl">${rows.length?`<table><tr><th>Lúc</th><th>Khách</th><th>SĐT</th><th>Địa chỉ</th><th>Món</th><th>Tổng</th><th></th></tr>
+  ${rows.map((x,i)=>`<tr><td>${new Date(x.ts).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'})}</td><td>${esc(x.customer)}</td><td><a href="tel:${esc(x.phone)}">${esc(x.phone)}</a></td><td style="max-width:240px">${esc(x.address)}</td><td>${esc(x.items??'')}</td><td>${x.total!=null?nf(x.total)+'k':''}</td><td><button class="sm" data-det="${i}">Chi tiết</button></td></tr><tr id="det${i}" style="display:none"><td colspan="7"><pre>${esc(x.text)}</pre></td></tr>`).join('')}</table>`:'<div class="empty">Chưa có đơn nào từ web.</div>'}</div></div>`}
+
+async function vBlocks(){
+  const m=$('#main');m.innerHTML=`<div class="top"><h2>Chặn</h2></div><div class="card">Đang tải…</div>`;
+  const [b,s]=await Promise.all([api('blocks'),api('suspicious',{days:7})]);
+  m.innerHTML=`<div class="top"><h2>Chặn</h2></div>
+  <div class="card"><h3>Chặn một IP</h3><form id="bf" class="filters"><input id="bip" placeholder="Ví dụ 85.66.12.34" style="min-width:200px"><input id="bnote" placeholder="Lý do (không bắt buộc)" style="flex:1;min-width:160px"><button class="pri">Chặn</button></form>
+  <div class="muted" style="margin-top:8px">IP bị chặn sẽ không gửi được đặt bàn và đặt đồ. Họ vẫn xem web bình thường. Khách dùng 4G có thể đổi IP, nên đây chỉ là lớp phòng bị.</div></div>
+  <div class="card"><h3>IP đang bị chặn <small>${b.rows.length}</small></h3>${b.rows.length?`<div class="tbl"><table><tr><th>IP</th><th>Lý do</th><th>Từ ngày</th><th></th></tr>${b.rows.map(x=>`<tr><td>${esc(x.ip)}</td><td>${esc(x.note||'')}</td><td>${new Date(x.created_at).toLocaleDateString('vi-VN')}</td><td><button class="sm" data-unblock="${esc(x.ip)}">Bỏ chặn</button></td></tr>`).join('')}</table></div>
+  <div class="row" style="margin-top:10px"><button class="sm" id="copyips">Sao chép danh sách IP</button> <span class="muted">để dán vào Google Ads → Cài đặt chiến dịch → Loại trừ IP</span></div>`:'<div class="empty">Chưa chặn IP nào.</div>'}</div>
+  <div class="card"><h3>IP đáng ngờ <small>7 ngày qua</small></h3>${s.rows.length?`<div class="tbl"><table><tr><th>IP</th><th>Gửi đặt bàn / đặt đồ</th><th>Bấm quảng cáo</th><th>Lượt xem</th><th>Web</th><th>Lần cuối</th><th></th></tr>
+  ${s.rows.map(x=>`<tr><td>${esc(x.ip)}</td><td>${x.submits}</td><td>${x.ad_clicks}</td><td>${x.views}</td><td>${(x.sites||[]).map(k=>SITES[k]?.name||k).join(', ')}</td><td>${new Date(x.last_seen).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'})}</td><td>${b.rows.some(y=>y.ip===x.ip)?'<span class="muted">đã chặn</span>':`<button class="sm" data-block="${esc(x.ip)}">Chặn</button>`}</td></tr>`).join('')}</table></div>`:'<div class="empty">Không có IP nào bất thường.</div>'}
+  <div class="muted" style="margin-top:8px">Đáng ngờ = gửi đặt bàn/đặt đồ ≥ 3 lần, hoặc bấm quảng cáo ≥ 3 lần, hoặc xem ≥ 40 lượt trong 7 ngày.</div></div>`;
+  $('#bf').onsubmit=async e=>{e.preventDefault();try{await api('block',{},{ip:$('#bip').value.trim(),note:$('#bnote').value.trim()});vBlocks()}catch(err){alertBox(err.message)}};
+  const cp=$('#copyips');if(cp)cp.onclick=()=>{navigator.clipboard.writeText(b.rows.map(x=>x.ip).join('\n'));cp.textContent='Đã sao chép'}}
+function alertBox(msg){const d=document.createElement('div');d.className='err';d.textContent=msg;$('#main').prepend(d);setTimeout(()=>d.remove(),5000)}
+
+const R={'tong-quan':vOverview,'truy-cap':vTraffic,'dat-ban':vBookings,'don-borgo':vOrders,'chan':vBlocks};
+let cur='';
+async function route(){const v=(location.hash||'#tong-quan').slice(1);cur=R[v]?v:'tong-quan';
+  document.querySelectorAll('nav a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===cur));
+  try{await R[cur]()}catch(e){if(e.message!=='login'){$('#main').innerHTML=`<div class="err">Lỗi: ${esc(e.message)}</div>`}}}
+window.addEventListener('hashchange',route);
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.site!==undefined){st.site=t.dataset.site;route()}
+  else if(t.dataset.bk){st.bk=t.dataset.bk;route()}
+  else if(t.dataset.det!==undefined){const r=$('#det'+t.dataset.det);r.style.display=r.style.display==='none'?'':'none'}
+  else if(t.dataset.block){await api('block',{},{ip:t.dataset.block,note:'Từ danh sách đáng ngờ'});vBlocks()}
+  else if(t.dataset.unblock){await api('unblock',{},{ip:t.dataset.unblock});vBlocks()}});
+document.addEventListener('change',e=>{if(e.target.id==='range'){st.range=e.target.value;route()}});
+setInterval(()=>{if(document.visibilityState==='visible'&&(cur==='tong-quan'||cur==='truy-cap')&&!document.activeElement.matches('input,select'))route()},60000);
+fetch('/api/auth?a=me').then(r=>r.json()).then(d=>{if(d.ok){shell();route()}else showLogin()}).catch(()=>showLogin('Không kết nối được máy chủ.'));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "quantri",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Trang quản trị chung cho web Gạo, Mây, Borgo",
+  "engines": { "node": ">=20" }
+}
