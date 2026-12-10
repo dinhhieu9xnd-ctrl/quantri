@@ -40,7 +40,11 @@ export async function fetchBookings(site, fromStr, toStr) {
   const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 12000);
   try {
     const r = await fetch(url, { redirect: 'follow', signal: ctl.signal });
-    const d = await r.json();
+    const txt = await r.text();
+    let d;
+    try { d = JSON.parse(txt) } catch {
+      throw new Error('Apps Script của ' + (site === 'gao' ? 'Gạo' : 'Mây') + ' chưa có file QuanTri hoặc chưa triển khai "Phiên bản mới"');
+    }
     if (!d.ok) throw new Error(d.error || 'Apps Script lỗi');
     const data = { ok: true, rows: d.rows.map((x) => ({ ...x, site })) };
     bookCache.set(k, { at: Date.now(), data });
